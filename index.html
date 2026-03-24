@@ -179,7 +179,7 @@ function slabel(h){
 // ───────────────────────────────────────────
 
 // ── CONFIG ───────────────────────────────────
-var FB_CFG={apiKey:"AIzaSyCaFBxUONyvcaXhSnlXqdB9anh3Dl8xoe8",authDomain:"engatjament-clardeluna-test.firebaseapp.com",projectId:"engatjament-clardeluna-test",storageBucket:"engatjament-clardeluna-test.firebasestorage.app",messagingSenderId:"154396663017",appId:"1:154396663017:web:ea76f7621bb63946346478"};
+var FB_CFG={apiKey:"AIzaSyB-wIHxxQKYKlss2byJiN26d4VPc5dozlc",authDomain:"clardeluna-2026.firebaseapp.com",projectId:"clardeluna-2026",storageBucket:"clardeluna-2026.firebasestorage.app",messagingSenderId:"65241322899",appId:"1:65241322899:web:0c94d1ab9c178f030f0466"};
 var PIN_HASH="158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab", OBJ=40;
 // ── MOT DE PASSE PARENTS ─────────────────────
 var ACCESS_HASH="32c648ed8cb4f5d0bc6c5466231c04a3f749de269c30488bb78e82c7032619f8"; // mot de passe parents (hash SHA-256)
@@ -2577,7 +2577,11 @@ function doRestore(annee){
     return (c>0?b.commit():Promise.resolve()).then(function(){return cfg;});
   }).then(function(cfg){
     // 5. Restaurer config élèves / parents / chèques
-    ELEVES=cfg.eleves||ELEVES;
+    var restoredEleves=cfg.eleves||ELEVES;
+    var CLS_ORDER=["6ème","5ème","4ème","3ème"];
+    ELEVES={};
+    CLS_ORDER.forEach(function(cl){if(restoredEleves[cl]!==undefined)ELEVES[cl]=restoredEleves[cl];});
+    Object.keys(restoredEleves).forEach(function(cl){if(!ELEVES[cl])ELEVES[cl]=restoredEleves[cl];});
     PARENTS_MAP=cfg.parents||PARENTS_MAP;
     if(cfg.cheques)CHEQUES_MAP=cfg.cheques;
     return fbSaveEl(ELEVES).then(function(){return fbSaveCheques();});
